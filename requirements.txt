@@ -1,9 +1,12 @@
-pandas 
+pandas
 numpy
 seaborn
 matplotlib
 scikit-learn
-catboost
 xgboost
+streamlit
+catboost
 dill
+joblib
+openpyxl
 -e .

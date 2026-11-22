@@ -218,3 +218,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project-specific exclusions
+.vscode/
+logs/
+artifacts/test_object.pkl
+
+# Dataset files
+data/raw/*
+data/processed/*

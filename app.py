@@ -4,15 +4,27 @@ import pandas as pd
 import joblib
 from pathlib import Path
 
-# Load saved model
+# --------------------------------------------------
+# 1. Load Saved XGBoost Model
+# --------------------------------------------------
+
 BASE_DIR = Path(__file__).resolve().parent
 
 model = joblib.load(
-    BASE_DIR / "models" / "customer_purchase_model.pkl"
+    BASE_DIR / "models" / "xgboost_model.pkl"
 )
+
 feature_columns = joblib.load(
     BASE_DIR / "models" / "feature_columns.pkl"
 )
+
+# Selected threshold from validation results
+THRESHOLD = 0.35
+
+
+# --------------------------------------------------
+# 2. Streamlit Page Configuration
+# --------------------------------------------------
 
 st.set_page_config(
     page_title="Customer Purchase Prediction",
@@ -21,14 +33,22 @@ st.set_page_config(
 )
 
 st.title("🛍️ Customer Purchase Prediction")
+
 st.write(
     "Predict whether a customer is likely to make "
     "another purchase within the next 90 days."
 )
 
-st.info("Enter the customer's purchase history below.")
+st.info(
+    "Enter the customer's purchase history below "
+    "to generate a prediction."
+)
 
-# Customer inputs
+
+# --------------------------------------------------
+# 3. Customer Inputs
+# --------------------------------------------------
+
 st.subheader("Customer Details")
 
 recency_days = st.number_input(
@@ -62,6 +82,11 @@ monetary_180d = st.number_input(
     step=100.0
 )
 
+
+# --------------------------------------------------
+# 4. Generate Prediction
+# --------------------------------------------------
+
 if st.button("Predict Purchase", type="primary"):
 
     customer = pd.DataFrame([{
@@ -72,10 +97,19 @@ if st.button("Predict Purchase", type="primary"):
         "monetary_180d": monetary_180d
     }])
 
+    # Maintain the same feature order used during training
     customer = customer[feature_columns]
 
+    # Predict probability
     probability = model.predict_proba(customer)[0][1]
-    prediction = int(probability >= 0.50)
+
+    # Apply selected XGBoost threshold
+    prediction = int(probability >= THRESHOLD)
+
+
+    # --------------------------------------------------
+    # 5. Display Prediction Results
+    # --------------------------------------------------
 
     st.divider()
     st.subheader("Prediction Result")
@@ -88,21 +122,31 @@ if st.button("Predict Purchase", type="primary"):
     st.progress(float(probability))
 
     if prediction == 1:
+
         st.success(
             "The model predicts that this customer "
-            "is likely to purchase again within 90 days."
-        )
-    else:
-        st.warning(
-            "The model predicts that this customer "
-            "is less likely to purchase again within 90 days."
+            "is likely to purchase again within the next 90 days."
         )
 
+    else:
+
+        st.warning(
+            "The model predicts that this customer "
+            "is less likely to purchase again within the next 90 days."
+        )
+
+
+    # --------------------------------------------------
+    # 6. Additional Information
+    # --------------------------------------------------
+
     st.caption(
-        "This is a model estimate, not a guarantee. "
-        "The 50% decision threshold is based on the "
-        "current validation results."
+        "Model: XGBoost | Decision threshold: 35%. "
+        "This is a model estimate, not a guarantee."
     )
 
     with st.expander("View input summary"):
-        st.dataframe(customer, use_container_width=True)
+        st.dataframe(
+            customer,
+            use_container_width=True
+        )
