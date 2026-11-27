@@ -10,6 +10,16 @@ I used the Online Retail II dataset, which contains transaction records from a U
 
 I built this project as part of my MCA major project, with the aim of understanding how machine learning can be applied to a real business problem.
 
+
+## Application Preview
+
+The project includes an interactive Streamlit application that allows users to enter customer purchase history and predict the likelihood of another purchase within the next 90 days.
+
+### Customer Purchase Prediction Dashboard
+
+![Customer Purchase Prediction Dashboard](screenshots/prediction_dashboard.png)
+
+
 ## Dataset
 
 **Dataset:** Online Retail II  
