@@ -17,7 +17,7 @@ The project includes an interactive Streamlit application that allows users to e
 
 ### Customer Purchase Prediction Dashboard
 
-![Customer Purchase Prediction Dashboard](screenshots/prediction_dashboard.png)
+
 
 
 ## Dataset
