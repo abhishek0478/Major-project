@@ -17,6 +17,7 @@ The project includes an interactive Streamlit application that allows users to e
 
 ### Customer Purchase Prediction Dashboard
 
+<img width="287" height="403" alt="Screenshot 2026-11-22 193816" src="https://github.com/user-attachments/assets/d309698d-70c0-4e7d-b9df-7c9fe8557253" />
 
 
 
