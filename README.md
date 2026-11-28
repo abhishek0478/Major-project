@@ -1,5 +1,3 @@
-## END TO END MACHINE LEARNING PROJECT
-
 # Customer Purchase Prediction Using Machine Learning
 
 ## About the Project
@@ -10,21 +8,23 @@ I used the Online Retail II dataset, which contains transaction records from a U
 
 I built this project as part of my MCA major project, with the aim of understanding how machine learning can be applied to a real business problem.
 
-
 ## Application Preview
 
 The project includes an interactive Streamlit application that allows users to enter customer purchase history and predict the likelihood of another purchase within the next 90 days.
 
 ### Customer Purchase Prediction Dashboard
 
+
 <img width="287" height="403" alt="Screenshot 2026-11-22 193816" src="https://github.com/user-attachments/assets/d309698d-70c0-4e7d-b9df-7c9fe8557253" />
 
+
+![Customer Purchase Prediction Dashboard](assets/screenshots/prediction_dashboard.png)
 
 
 ## Dataset
 
 **Dataset:** Online Retail II  
-**Source:** UCI Machine Learning Repository
+**Source:** [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
 
 The original dataset contains 1,067,371 transaction records across two Excel worksheets.
 
@@ -153,23 +153,33 @@ streamlit run app.py
 
 ## Project Folder Structure
 
-Major Project/
+```text
+Major-project/
 │
 ├── app.py
 ├── model_evaluation.py
 ├── README.md
 ├── requirements.txt
+├── requirements-lock.txt
 ├── setup.py
+│
+├── assets/
+│   └── screenshots/
+│       └── prediction_dashboard.png
 │
 ├── data/
 │   ├── raw/
 │   └── processed/
 │
-├── notebook/
-│
 ├── models/
-│   ├── xgboost_model.pkl
-│   └── feature_columns.pkl
+│   ├── customer_purchase_model.pkl
+│   ├── decision_tree_model.pkl
+│   ├── feature_columns.pkl
+│   └── xgboost_model.pkl
+│
+├── notebook/
+│   ├── EDA.ipynb
+│   └── Model_training.ipynb
 │
 ├── src/
 │   ├── components/
@@ -177,43 +187,56 @@ Major Project/
 │   │   ├── data_transformation.py
 │   │   └── model_trainer.py
 │   │
-│   ├── logger.py
 │   ├── exception.py
+│   ├── logger.py
 │   └── utils.py
 │
-├── logs/
-└── artifacts/
+└── tests/
+    ├── test_logger.py
+    ├── test_model_trainer.py
+    └── test_utils.py
+```
 
 ## Running the Project Locally
 
 Follow these steps to run the application on your system.
 
-**1. Clone the repository**
+### 1. Clone the repository
 
 ```bash
-git clone <https://github.com/abhishek0478/Major-project>
-cd <Major-project>
+git clone https://github.com/abhishek0478/Major-project.git
+cd Major-project
 ```
 
-**2. Create a virtual environment**
+### 2. Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-**3. Activate the environment (Windows)**
+### 3. Activate the environment (Windows)
 
 ```bash
 venv\Scripts\activate
 ```
 
-**4. Install the required packages**
+### 4. Install the required packages
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**5. Start the Streamlit application**
+### 5. Download the dataset
+
+Download the Online Retail II dataset from the UCI Machine Learning Repository.
+
+Place the original Excel file inside:
+
+```text
+data/raw/online_retail_II.xlsx
+```
+
+### 6. Start the Streamlit application
 
 ```bash
 streamlit run app.py
